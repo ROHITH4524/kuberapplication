@@ -1,0 +1,14 @@
+---
+- name: Deploy Quiz Builder Application on Kubernetes
+  hosts: kube-master
+  become: true
+
+  tasks:
+    - name: Copy Kubernetes manifests to master node
+      copy:
+        src: ../k8s/
+        dest: /home/ubuntu/quiz-k8s/
+        mode: '0644'
+
+    - name: Apply Kubernetes manifests
+      command: kubectl apply -f /home/ubuntu/quiz-k8s/
